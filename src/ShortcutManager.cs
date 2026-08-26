@@ -12,6 +12,7 @@ namespace BetterDiscordAutoRepair
         {
             string programs = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
             string taskbar = Path.Combine(appData, "Microsoft", "Internet Explorer", "Quick Launch", "User Pinned", "TaskBar");
             var paths = new List<string>
             {
@@ -19,7 +20,42 @@ namespace BetterDiscordAutoRepair
                 Path.Combine(programs, "Discord Inc", channel.ShortcutName + ".lnk"),
                 Path.Combine(taskbar, channel.ShortcutName + ".lnk")
             };
+
+            string[] roots = { programs, Path.Combine(programs, "Discord Inc"), taskbar, desktop };
+            foreach (string root in roots)
+                foreach (string existing in FindExistingChannelShortcuts(root, channel.ShortcutName))
+                    AddUniquePath(paths, existing);
             return paths;
+        }
+
+        public static IList<string> FindExistingChannelShortcuts(string directory, string shortcutName)
+        {
+            var matches = new List<string>();
+            if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(shortcutName) || !Directory.Exists(directory)) return matches;
+
+            foreach (string path in Directory.GetFiles(directory, "*.lnk", SearchOption.TopDirectoryOnly))
+            {
+                string name = Path.GetFileNameWithoutExtension(path);
+                if (string.Equals(name, shortcutName, StringComparison.OrdinalIgnoreCase))
+                {
+                    matches.Add(path);
+                    continue;
+                }
+
+                string prefix = shortcutName + " (";
+                if (!name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) || !name.EndsWith(")", StringComparison.Ordinal)) continue;
+                string number = name.Substring(prefix.Length, name.Length - prefix.Length - 1);
+                int duplicateIndex;
+                if (int.TryParse(number, out duplicateIndex) && duplicateIndex > 0) matches.Add(path);
+            }
+            return matches;
+        }
+
+        private static void AddUniquePath(IList<string> paths, string candidate)
+        {
+            foreach (string path in paths)
+                if (string.Equals(path, candidate, StringComparison.OrdinalIgnoreCase)) return;
+            paths.Add(candidate);
         }
 
         public static int Configure(ChannelDefinition channel, string launcherPath, string discordRoot, AppLogger logger)

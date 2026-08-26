@@ -12,7 +12,7 @@ Get-ChildItem -LiteralPath $repoRoot -Recurse -Filter '*.ps1' -File |
     }
 
 $publicFiles = Get-ChildItem -LiteralPath $repoRoot -Recurse -File |
-    Where-Object { $_.FullName -notmatch '\\(bin|dist|\.git|\.edge-preview-profile)\\' }
+    Where-Object { $_.FullName -notmatch '\\(bin|dist|\.git)\\' -and $_.FullName -notmatch '\\assets\\\.edge-preview-profile[^\\]*\\' }
 $personalPattern = 'C:\\Users\\Gaming|1923|DiscordBetterLauncher-Yigit'
 foreach ($file in $publicFiles) {
     if ($file.FullName -eq $PSCommandPath) { continue }
@@ -26,7 +26,7 @@ $launcher = Join-Path $repoRoot 'bin\BetterDiscordAutoRepairLauncher.exe'
 if (-not (Test-Path -LiteralPath $launcher)) { $errors += 'Built launcher is missing.' }
 else {
     $version = (Get-Item -LiteralPath $launcher).VersionInfo
-    if ($version.FileVersion -ne '1.0.0.0') { $errors += "Unexpected FileVersion: $($version.FileVersion)" }
+    if ($version.FileVersion -ne '1.0.1.0') { $errors += "Unexpected FileVersion: $($version.FileVersion)" }
     $binaryText = [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($launcher))
     if ($binaryText -match 'Yigit|Gaming|1923') { $errors += 'Personal marker embedded in binary.' }
 }

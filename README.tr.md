@@ -2,7 +2,7 @@
 
 ![BetterDiscord Auto Repair Launcher kapak görseli](assets/social-preview.svg)
 
-[English](README.md) · [Son ZIP'i indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.0.zip) · [Sorun giderme](TROUBLESHOOTING.md)
+[English](README.md) · [Son ZIP'i indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.1.zip) · [Sorun giderme](TROUBLESHOOTING.md)
 
 Discord güncellendikten sonra BetterDiscord enjeksiyonunu kontrol eden; bozulmuşsa resmî BetterDiscord CLI ile bir kez onaran küçük, açık kaynaklı Windows başlatıcısıdır.
 
@@ -12,7 +12,7 @@ Görev Zamanlayıcı yok. Başlangıç girdisi yok. Sürekli arka plan kontrolü
 
 ## Kurulum — üç adım
 
-1. [Son sürüm ZIP dosyasını indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.0.zip).
+1. [Son sürüm ZIP dosyasını indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.1.zip).
 2. ZIP'e sağ tıkla, **Tümünü Ayıkla** de ve çıkan klasörü aç.
 3. Normal Discord için **`Install.cmd`** dosyasına çift tıkla. `Installed` yazısını görünce normal Discord kısayolunu kullan.
 

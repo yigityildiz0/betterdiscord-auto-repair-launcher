@@ -24,26 +24,46 @@ function Get-ChannelInfo {
 function Get-ShortcutPaths {
     param([object] $Info)
     $programs = [Environment]::GetFolderPath('Programs')
+    $desktop = [Environment]::GetFolderPath('Desktop')
     $taskbar = Join-Path $env:APPDATA 'Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar'
-    @(
+    $paths = @(
         (Join-Path $programs ($Info.Name + '.lnk')),
         (Join-Path $programs ('Discord Inc\' + $Info.Name + '.lnk')),
         (Join-Path $taskbar ($Info.Name + '.lnk'))
     )
+
+    $escapedName = [Regex]::Escape($Info.Name)
+    $namePattern = '^' + $escapedName + '( \([1-9][0-9]*\))?$'
+    $roots = @($programs, (Join-Path $programs 'Discord Inc'), $taskbar, $desktop)
+    foreach ($root in $roots) {
+        if (-not (Test-Path -LiteralPath $root)) { continue }
+        $paths += Get-ChildItem -LiteralPath $root -Filter '*.lnk' -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.BaseName -match $namePattern } |
+            Select-Object -ExpandProperty FullName
+    }
+    @($paths | Select-Object -Unique)
 }
 
 function Save-ShortcutBackup {
     param([string[]] $Paths)
-    if (Test-Path -LiteralPath $manifestPath) { return }
     New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
     $items = @()
-    for ($index = 0; $index -lt $Paths.Count; $index++) {
-        $path = $Paths[$index]
+    if (Test-Path -LiteralPath $manifestPath) {
+        try { $items = @(Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json) }
+        catch { throw 'The shortcut backup manifest is corrupt. Uninstall or remove it manually before reinstalling.' }
+    }
+
+    $changed = -not (Test-Path -LiteralPath $manifestPath)
+    foreach ($path in $Paths) {
+        if ($items.Path -contains $path) { continue }
         $exists = Test-Path -LiteralPath $path
-        $backup = Join-Path $backupRoot (('{0:D2}.lnk' -f $index))
+        $backup = Join-Path $backupRoot (('{0:D2}.lnk' -f $items.Count))
         if ($exists) { Copy-Item -LiteralPath $path -Destination $backup -Force }
         $items += [pscustomobject]@{ Path = $path; Existed = $exists; Backup = $backup }
+        $changed = $true
     }
+    if (-not $changed) { return }
+
     New-Item -ItemType Directory -Path $dataRoot -Force | Out-Null
     $temporary = $manifestPath + '.tmp'
     $items | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $temporary -Encoding UTF8

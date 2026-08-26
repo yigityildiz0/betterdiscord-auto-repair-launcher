@@ -1,10 +1,15 @@
-# BetterDiscord Auto Repair Launcher v1.0.0
+# BetterDiscord Auto Repair Launcher v1.0.1
 
-First public release of the short-lived Windows launcher that repairs BetterDiscord after Discord updates.
+Maintenance release of the short-lived Windows launcher that repairs BetterDiscord after Discord updates.
+
+## Fixed
+
+- Numbered Windows shortcut duplicates such as `Discord (2).lnk` are now detected and routed through the launcher.
+- Existing v1.0.0 installations safely extend their shortcut backup manifest during upgrade, preserving uninstall restoration.
 
 ## Download
 
-Download `BetterDiscord-Auto-Repair-Launcher-v1.0.0.zip`, extract it, then double-click `Install.cmd`.
+Download `BetterDiscord-Auto-Repair-Launcher-v1.0.1.zip`, extract it, then double-click `Install.cmd`.
 
 ## Highlights
 

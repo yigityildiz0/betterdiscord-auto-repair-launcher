@@ -8,4 +8,4 @@ diagnostics-*.txt
 *.lnk
 .vs/
 obj/
-assets/.edge-preview-profile/
+assets/.edge-preview-profile*/

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-08-26
+
+- Discover and repair numbered Windows shortcut duplicates such as `Discord (2).lnk` without crossing Stable/PTB/Canary channels.
+- Merge newly discovered shortcuts into the existing backup manifest during upgrades so uninstall can still restore the original targets.
+
 ## 1.0.0 — 2026-08-26
 
 - Initial public release.

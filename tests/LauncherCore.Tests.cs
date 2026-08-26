@@ -22,6 +22,7 @@ internal static class LauncherCoreTests
         Run("State JSON uses stable public field names", TestStateJsonNames);
         Run("ASAR backup restores a failed download", TestAsarBackupRestore);
         Run("Diagnostic redaction removes personal paths", TestRedaction);
+        Run("Numbered Discord shortcuts are discovered without crossing channels", TestNumberedShortcutDiscovery);
         Console.WriteLine("PASS: " + _passed + " tests");
     }
 
@@ -139,6 +140,27 @@ internal static class LauncherCoreTests
         string text = Path.Combine(profile, "AppData", "Local", "Discord", "app-1.0.1");
         string clean = Privacy.Redact(text, profile, "Alice");
         Assert(!clean.Contains("Alice") && clean.Contains("%USERPROFILE%"), clean);
+    }
+
+    private static void TestNumberedShortcutDiscovery()
+    {
+        string root = TempRoot();
+        File.WriteAllText(Path.Combine(root, "Discord.lnk"), "stub");
+        File.WriteAllText(Path.Combine(root, "Discord (2).lnk"), "stub");
+        File.WriteAllText(Path.Combine(root, "Discord (x).lnk"), "stub");
+        File.WriteAllText(Path.Combine(root, "Discord PTB.lnk"), "stub");
+        File.WriteAllText(Path.Combine(root, "Not Discord.lnk"), "stub");
+        IList<string> matches = ShortcutManager.FindExistingChannelShortcuts(root, "Discord");
+        Assert(matches.Count == 2, "unexpected match count: " + matches.Count);
+        Assert(ContainsFile(matches, "Discord.lnk"), "exact shortcut missing");
+        Assert(ContainsFile(matches, "Discord (2).lnk"), "numbered duplicate missing");
+    }
+
+    private static bool ContainsFile(IList<string> paths, string fileName)
+    {
+        foreach (string path in paths)
+            if (string.Equals(Path.GetFileName(path), fileName, StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
     }
 
     private static string TempRoot()
