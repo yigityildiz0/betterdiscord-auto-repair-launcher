@@ -1,0 +1,79 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
+
+namespace BetterDiscordAutoRepair
+{
+    public static class ShortcutManager
+    {
+        public static IList<string> GetStandardPaths(ChannelDefinition channel)
+        {
+            string programs = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
+            string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string taskbar = Path.Combine(appData, "Microsoft", "Internet Explorer", "Quick Launch", "User Pinned", "TaskBar");
+            var paths = new List<string>
+            {
+                Path.Combine(programs, channel.ShortcutName + ".lnk"),
+                Path.Combine(programs, "Discord Inc", channel.ShortcutName + ".lnk"),
+                Path.Combine(taskbar, channel.ShortcutName + ".lnk")
+            };
+            return paths;
+        }
+
+        public static int Configure(ChannelDefinition channel, string launcherPath, string discordRoot, AppLogger logger)
+        {
+            int configured = 0;
+            string icon = Path.Combine(discordRoot, "app.ico");
+            if (!File.Exists(icon)) icon = launcherPath;
+            foreach (string path in GetStandardPaths(channel))
+            {
+                try
+                {
+                    CreateAtomic(path, launcherPath, "--channel " + channel.Id, icon);
+                    configured++;
+                }
+                catch (Exception ex)
+                {
+                    logger.Write("SHORTCUT_FAILED", Path.GetFileName(path) + ": " + ex.Message);
+                }
+            }
+            logger.Write("SHORTCUTS", configured + " shortcut(s) configured for " + channel.Id + ".");
+            return configured;
+        }
+
+        private static void CreateAtomic(string shortcutPath, string launcherPath, string arguments, string iconPath)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(shortcutPath));
+            string temporary = shortcutPath + ".bdarl.tmp.lnk";
+            object shell = null;
+            object shortcut = null;
+            try
+            {
+                Type shellType = Type.GetTypeFromProgID("WScript.Shell", true);
+                shell = Activator.CreateInstance(shellType);
+                shortcut = shellType.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { temporary });
+                Type shortcutType = shortcut.GetType();
+                shortcutType.InvokeMember("TargetPath", BindingFlags.SetProperty, null, shortcut, new object[] { launcherPath });
+                shortcutType.InvokeMember("Arguments", BindingFlags.SetProperty, null, shortcut, new object[] { arguments });
+                shortcutType.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, shortcut, new object[] { Path.GetDirectoryName(launcherPath) });
+                shortcutType.InvokeMember("IconLocation", BindingFlags.SetProperty, null, shortcut, new object[] { iconPath + ",0" });
+                shortcutType.InvokeMember("Save", BindingFlags.InvokeMethod, null, shortcut, null);
+            }
+            finally
+            {
+                if (shortcut != null && Marshal.IsComObject(shortcut)) Marshal.FinalReleaseComObject(shortcut);
+                if (shell != null && Marshal.IsComObject(shell)) Marshal.FinalReleaseComObject(shell);
+            }
+
+            if (File.Exists(shortcutPath))
+            {
+                string backup = shortcutPath + ".bdarl.replace";
+                try { File.Replace(temporary, shortcutPath, backup, true); }
+                finally { if (File.Exists(backup)) File.Delete(backup); }
+            }
+            else File.Move(temporary, shortcutPath);
+        }
+    }
+}

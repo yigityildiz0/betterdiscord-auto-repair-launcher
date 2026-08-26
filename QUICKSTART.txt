@@ -1,0 +1,23 @@
+BETTERDISCORD AUTO REPAIR LAUNCHER - QUICK START
+================================================
+
+NORMAL DISCORD
+1. Extract this ZIP completely.
+2. Double-click Install.cmd.
+3. Use your normal Discord shortcut.
+
+DISCORD PTB / CANARY
+- PTB: double-click Install-PTB.cmd
+- Canary: double-click Install-Canary.cmd
+
+REMOVE IT
+- Double-click Uninstall.cmd.
+- Original shortcuts are restored.
+- BetterDiscord, plugins, and themes are NOT removed.
+
+IMPORTANT
+- The EXE is open source but not code-signed. Windows may show SmartScreen.
+- BetterDiscord is unofficial and against Discord's Terms of Service according
+  to BetterDiscord's own FAQ.
+- Download only from:
+  https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases

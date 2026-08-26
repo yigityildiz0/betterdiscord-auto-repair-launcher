@@ -1,0 +1,11 @@
+bin/
+dist/
+*.user
+*.suo
+*.log
+state.json
+diagnostics-*.txt
+*.lnk
+.vs/
+obj/
+assets/.edge-preview-profile/

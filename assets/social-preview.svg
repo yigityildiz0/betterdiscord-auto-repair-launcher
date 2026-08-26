@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">BetterDiscord Auto Repair Launcher</title>
+  <desc id="desc">Open-source Windows launcher that verifies and repairs BetterDiscord after Discord updates.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b18"/>
+      <stop offset="0.55" stop-color="#121735"/>
+      <stop offset="1" stop-color="#16103d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c8cff"/>
+      <stop offset="1" stop-color="#b778ff"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#grid)"/>
+  <circle cx="1055" cy="105" r="210" fill="#775cff" opacity="0.17" filter="url(#glow)"/>
+  <circle cx="1120" cy="540" r="250" fill="#3f8cff" opacity="0.11" filter="url(#glow)"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="86" y="78" width="286" height="42" rx="21" fill="#ffffff" fill-opacity="0.08" stroke="#a8b0ff" stroke-opacity="0.45"/>
+    <text x="229" y="105" fill="#d8dcff" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="1.5">WINDOWS • OPEN SOURCE</text>
+
+    <text x="84" y="207" fill="#ffffff" font-size="56" font-weight="800" letter-spacing="-1.5">BetterDiscord</text>
+    <text x="84" y="270" fill="url(#accent)" font-size="56" font-weight="800" letter-spacing="-1.5">Auto Repair Launcher</text>
+    <text x="87" y="327" fill="#b9c0df" font-size="25">Repairs after Discord updates — then gets out of the way.</text>
+
+    <g transform="translate(87 390)">
+      <rect width="244" height="62" rx="16" fill="#151b3e" stroke="#6575dc"/>
+      <circle cx="32" cy="31" r="12" fill="#7485ff"/>
+      <text x="58" y="39" fill="#f3f4ff" font-size="21" font-weight="700">UPDATE</text>
+      <path d="M256 31h38" stroke="#7786d8" stroke-width="3" stroke-linecap="round"/>
+      <path d="m286 22 10 9-10 9" fill="none" stroke="#7786d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="308" width="244" height="62" rx="16" fill="#151b3e" stroke="#6575dc"/>
+      <circle cx="340" cy="31" r="12" fill="#8c78ff"/>
+      <text x="366" y="39" fill="#f3f4ff" font-size="21" font-weight="700">VERIFY</text>
+      <path d="M564 31h38" stroke="#7786d8" stroke-width="3" stroke-linecap="round"/>
+      <path d="m594 22 10 9-10 9" fill="none" stroke="#7786d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="616" width="270" height="62" rx="16" fill="#241b49" stroke="#a070ff"/>
+      <path d="m646 31 8 8 16-18" fill="none" stroke="#b99aff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="686" y="39" fill="#f7f2ff" font-size="21" font-weight="700">REPAIR ONCE</text>
+    </g>
+
+    <g transform="translate(87 503)" fill="#aeb7d9" font-size="19">
+      <text x="0" y="0">No scheduled tasks</text>
+      <circle cx="184" cy="-6" r="3" fill="#6575dc"/>
+      <text x="201" y="0">No polling</text>
+      <circle cx="321" cy="-6" r="3" fill="#6575dc"/>
+      <text x="338" y="0">No VBS</text>
+      <circle cx="421" cy="-6" r="3" fill="#6575dc"/>
+      <text x="438" y="0">Stable • PTB • Canary</text>
+    </g>
+
+    <rect x="86" y="548" width="1108" height="1" fill="#ffffff" opacity="0.12"/>
+    <text x="87" y="587" fill="#8892b8" font-size="18">github.com/yigityildiz0/betterdiscord-auto-repair-launcher</text>
+    <text x="1193" y="587" fill="#c4caff" font-size="18" text-anchor="end" font-weight="700">v1.0.0</text>
+  </g>
+</svg>

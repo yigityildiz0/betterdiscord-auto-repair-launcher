@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible launcher problem without private data
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include account credentials, tokens, private messages, or full Windows user paths."
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Discord channel
+      options: [Stable, PTB, Canary]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Launcher, Discord, Windows, and BetterDiscord CLI versions
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Error code
+      placeholder: REPAIR_DEFERRED
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Redacted log excerpt
+      description: Remove names and private paths first.
