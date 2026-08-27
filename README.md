@@ -2,7 +2,7 @@
 
 ![BetterDiscord Auto Repair Launcher social preview](assets/social-preview.svg)
 
-[Türkçe](README.tr.md) · [Download latest ZIP](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.2.zip) · [Troubleshooting](TROUBLESHOOTING.md)
+[Türkçe](README.tr.md) · [Download latest ZIP](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.3.zip) · [Troubleshooting](TROUBLESHOOTING.md)
 
 A small, open-source Windows launcher that checks BetterDiscord **after Discord finishes its startup update**, repairs the injection with the official BetterDiscord CLI when needed, and then gets out of the way.
 
@@ -100,7 +100,7 @@ Requirements: Windows 10/11 and .NET Framework 4.8.
 
 ```powershell
 ./scripts/build.ps1
-./scripts/package.ps1 -Version 1.0.2
+./scripts/package.ps1 -Version 1.0.3
 ```
 
 The project has no NuGet/runtime dependency. Tests use temporary directories and never stop your real Discord. Advanced users with a manually downloaded official CLI can set `BDARL_BDCLI` to its exact path; the general executable `PATH` is intentionally not searched.

@@ -9,11 +9,23 @@ if ($installRoot -ne $expectedInstallRoot -or $dataRoot -ne $expectedDataRoot) {
 }
 
 $shell = New-Object -ComObject WScript.Shell
+
+function Read-ShortcutManifest {
+    param([string] $Path)
+    $raw = @(Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json)
+    $items = @()
+    foreach ($entry in $raw) {
+        if ($entry.PSObject.Properties.Name -contains 'Path') { $items += $entry; continue }
+        if ($entry.PSObject.Properties.Name -contains 'value') { $items += @($entry.value) }
+    }
+    @($items | Where-Object { $_ -and $_.Path })
+}
+
 $manifests = @(Get-ChildItem -LiteralPath $dataRoot -Filter 'shortcuts-*.json' -File -ErrorAction SilentlyContinue)
 foreach ($manifest in $manifests) {
-    $items = @(Get-Content -LiteralPath $manifest.FullName -Raw | ConvertFrom-Json)
+    $items = @(Read-ShortcutManifest -Path $manifest.FullName)
     foreach ($item in $items) {
-        if ($item.Existed -and (Test-Path -LiteralPath $item.Backup)) {
+        if ($item.Existed -and $item.Backup -and (Test-Path -LiteralPath $item.Backup)) {
             New-Item -ItemType Directory -Path (Split-Path $item.Path -Parent) -Force | Out-Null
             Copy-Item -LiteralPath $item.Backup -Destination $item.Path -Force
             continue

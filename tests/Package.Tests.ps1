@@ -26,7 +26,7 @@ $launcher = Join-Path $repoRoot 'bin\BetterDiscordAutoRepairLauncher.exe'
 if (-not (Test-Path -LiteralPath $launcher)) { $errors += 'Built launcher is missing.' }
 else {
     $version = (Get-Item -LiteralPath $launcher).VersionInfo
-    if ($version.FileVersion -ne '1.0.2.0') { $errors += "Unexpected FileVersion: $($version.FileVersion)" }
+    if ($version.FileVersion -ne '1.0.3.0') { $errors += "Unexpected FileVersion: $($version.FileVersion)" }
     $binaryText = [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($launcher))
     if ($binaryText -match 'Yigit|Gaming|1923') { $errors += 'Personal marker embedded in binary.' }
 }

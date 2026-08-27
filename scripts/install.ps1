@@ -46,12 +46,23 @@ function Get-ShortcutPaths {
     @($paths | Select-Object -Unique)
 }
 
+function Read-ShortcutManifest {
+    param([string] $Path)
+    $raw = @(Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json)
+    $items = @()
+    foreach ($entry in $raw) {
+        if ($entry.PSObject.Properties.Name -contains 'Path') { $items += $entry; continue }
+        if ($entry.PSObject.Properties.Name -contains 'value') { $items += @($entry.value) }
+    }
+    @($items | Where-Object { $_ -and $_.Path })
+}
+
 function Save-ShortcutBackup {
     param([string[]] $Paths)
     New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
     $items = @()
     if (Test-Path -LiteralPath $manifestPath) {
-        try { $items = @(Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json) }
+        try { $items = @(Read-ShortcutManifest -Path $manifestPath) }
         catch { throw 'The shortcut backup manifest is corrupt. Uninstall or remove it manually before reinstalling.' }
     }
 

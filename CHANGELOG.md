@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-08-27
+
+- Read legacy and upgraded shortcut backup manifests safely during install/uninstall.
+- Ignore empty backup fields instead of aborting removal.
+
 ## 1.0.2 — 2026-08-27
 
 - Stop treating Discord's updater-owned taskbar `Discord.lnk` as the primary shortcut.
