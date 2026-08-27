@@ -23,6 +23,7 @@ internal static class LauncherCoreTests
         Run("ASAR backup restores a failed download", TestAsarBackupRestore);
         Run("Diagnostic redaction removes personal paths", TestRedaction);
         Run("Numbered Discord shortcuts are discovered without crossing channels", TestNumberedShortcutDiscovery);
+        Run("Managed taskbar shortcut uses a launcher-owned stable name", TestManagedTaskbarShortcut);
         Console.WriteLine("PASS: " + _passed + " tests");
     }
 
@@ -154,6 +155,19 @@ internal static class LauncherCoreTests
         Assert(matches.Count == 2, "unexpected match count: " + matches.Count);
         Assert(ContainsFile(matches, "Discord.lnk"), "exact shortcut missing");
         Assert(ContainsFile(matches, "Discord (2).lnk"), "numbered duplicate missing");
+    }
+
+    private static void TestManagedTaskbarShortcut()
+    {
+        ChannelDefinition channel = ChannelDefinition.Parse("stable");
+        string fileName = ShortcutManager.GetTaskbarShortcutFileName(channel);
+        Assert(fileName == "Discord (BetterDiscord Auto Repair).lnk", fileName);
+        Assert(!fileName.Equals("Discord.lnk", StringComparison.OrdinalIgnoreCase), "managed name is updater-owned");
+        IList<string> paths = ShortcutManager.GetStandardPaths(channel);
+        Assert(ContainsFile(paths, fileName), "managed taskbar shortcut missing");
+        foreach (string path in paths)
+            if (path.IndexOf("User Pinned\\TaskBar", StringComparison.OrdinalIgnoreCase) >= 0)
+                Assert(string.Equals(Path.GetFileName(path), fileName, StringComparison.OrdinalIgnoreCase), "updater-owned taskbar path is still managed");
     }
 
     private static bool ContainsFile(IList<string> paths, string fileName)

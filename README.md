@@ -2,7 +2,7 @@
 
 ![BetterDiscord Auto Repair Launcher social preview](assets/social-preview.svg)
 
-[Türkçe](README.tr.md) · [Download latest ZIP](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.1.zip) · [Troubleshooting](TROUBLESHOOTING.md)
+[Türkçe](README.tr.md) · [Download latest ZIP](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.2.zip) · [Troubleshooting](TROUBLESHOOTING.md)
 
 A small, open-source Windows launcher that checks BetterDiscord **after Discord finishes its startup update**, repairs the injection with the official BetterDiscord CLI when needed, and then gets out of the way.
 
@@ -12,9 +12,9 @@ No scheduled task. No startup entry. No permanent polling. No VBS/WScript popup.
 
 ## Install — three steps
 
-1. [Download the latest ZIP](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.1.zip).
+1. [Download the latest ZIP](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.2.zip).
 2. Right-click the ZIP, choose **Extract All**, and open the extracted folder.
-3. Double-click **`Install.cmd`** for normal Discord. After it says `Installed`, use your normal Discord shortcut.
+3. Double-click **`Install.cmd`** for normal Discord. When it finishes, pin **`Discord (BetterDiscord Auto Repair)`** to the taskbar once and use that shortcut from now on.
 
 For Discord PTB use `Install-PTB.cmd`; for Canary use `Install-Canary.cmd`.
 
@@ -50,8 +50,12 @@ Wait up to 60 seconds for the active app/core to settle
 - Backs up the current BetterDiscord ASAR before repair and restores it if the official CLI download fails.
 - Allows at most one repair per launch and pauses after three failures for six hours.
 - Does not interrupt a Discord session that was already open. It asks you to close and reopen instead.
-- Reclaims Discord shortcuts after Squirrel updates rewrite them.
+- Creates a launcher-owned taskbar shortcut whose filename is not controlled by Discord's updater.
 - Rotates local logs and redacts the Windows user path in logged errors.
+
+### Why did the taskbar icon disappear?
+
+Discord's Squirrel updater creates a new `app-*` directory for each version and can rewrite its own `Discord.lnk`. Windows then treats the versioned target as a new app identity, so the old pin may disappear or point directly to Discord. The installer now creates **`Discord (BetterDiscord Auto Repair).lnk`**, a separate stable shortcut that Discord does not own. Pin it once after installation; updates do not replace that filename. You may unpin the old Discord icon after the new one works.
 
 ## What it does not do
 
@@ -66,7 +70,8 @@ Wait up to 60 seconds for the active app/core to settle
 |---|---|
 | `%LOCALAPPDATA%\Programs\BetterDiscordAutoRepairLauncher` | Launcher EXE |
 | `%LOCALAPPDATA%\BetterDiscordAutoRepairLauncher` | Per-channel state, rotated logs, original shortcut backups |
-| Existing Discord shortcuts | Point to the launcher; original files are backed up first |
+| Start Menu/Desktop Discord shortcuts | Point to the launcher; original files are backed up first |
+| `Discord (BetterDiscord Auto Repair).lnk` | Stable taskbar shortcut that starts the launcher |
 
 The installer never touches `%APPDATA%\BetterDiscord\plugins` or `%APPDATA%\BetterDiscord\themes`.
 
@@ -95,7 +100,7 @@ Requirements: Windows 10/11 and .NET Framework 4.8.
 
 ```powershell
 ./scripts/build.ps1
-./scripts/package.ps1 -Version 1.0.1
+./scripts/package.ps1 -Version 1.0.2
 ```
 
 The project has no NuGet/runtime dependency. Tests use temporary directories and never stop your real Discord. Advanced users with a manually downloaded official CLI can set `BDARL_BDCLI` to its exact path; the general executable `PATH` is intentionally not searched.

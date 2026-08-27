@@ -36,6 +36,16 @@ For PTB replace `stable` with `ptb`; for Canary use `canary`.
 
 Run `Uninstall.cmd` from the extracted release folder. Original shortcuts are restored. You can also launch Discord directly with `%LOCALAPPDATA%\Discord\Update.exe --processStart Discord.exe`.
 
+## The taskbar Discord icon disappears after an update
+
+This is usually Discord's versioned Squirrel shortcut being replaced, not the launcher EXE continuously updating. Install the latest release, then pin **`Discord (BetterDiscord Auto Repair)`** from the taskbar shortcut folder once. Use that item thereafter. Do not pin the updater-owned `Discord.lnk`; it can be recreated for each `app-*` version. If both icons are visible, unpin the old one only after the launcher-owned icon opens Discord correctly.
+
+The launcher cannot pin an item to the Windows taskbar silently; Windows requires that one-time user action. The launcher-owned `.lnk` file itself is kept at:
+
+```text
+%APPDATA%\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\Discord (BetterDiscord Auto Repair).lnk
+```
+
 ## Turkish quick guide / Türkçe hızlı çözüm
 
 - CLI yok: `winget install betterdiscord.cli`

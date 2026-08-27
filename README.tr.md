@@ -2,7 +2,7 @@
 
 ![BetterDiscord Auto Repair Launcher kapak görseli](assets/social-preview.svg)
 
-[English](README.md) · [Son ZIP'i indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.1.zip) · [Sorun giderme](TROUBLESHOOTING.md)
+[English](README.md) · [Son ZIP'i indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.2.zip) · [Sorun giderme](TROUBLESHOOTING.md)
 
 Discord güncellendikten sonra BetterDiscord enjeksiyonunu kontrol eden; bozulmuşsa resmî BetterDiscord CLI ile bir kez onaran küçük, açık kaynaklı Windows başlatıcısıdır.
 
@@ -12,9 +12,9 @@ Görev Zamanlayıcı yok. Başlangıç girdisi yok. Sürekli arka plan kontrolü
 
 ## Kurulum — üç adım
 
-1. [Son sürüm ZIP dosyasını indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.1.zip).
+1. [Son sürüm ZIP dosyasını indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.2.zip).
 2. ZIP'e sağ tıkla, **Tümünü Ayıkla** de ve çıkan klasörü aç.
-3. Normal Discord için **`Install.cmd`** dosyasına çift tıkla. `Installed` yazısını görünce normal Discord kısayolunu kullan.
+3. Normal Discord için **`Install.cmd`** dosyasına çift tıkla. Kurulum sonunda oluşturulan **`Discord (BetterDiscord Auto Repair)`** kısayolunu görev çubuğuna sabitle ve bundan sonra onu kullan.
 
 Discord PTB kullanıyorsan `Install-PTB.cmd`, Canary kullanıyorsan `Install-Canary.cmd` dosyasını çalıştır.
 
@@ -50,8 +50,12 @@ Aktif yeni sürüm en fazla 60 saniye gözlenir
 - Onarım öncesi çalışan ASAR yedeklenir; indirme bozulursa geri konur.
 - Bir açılışta en fazla bir onarım yapar; aynı sürümde üç hatadan sonra altı saat bekler.
 - Önceden açık Discord oturumunu izinsiz kapatmaz.
-- Discord güncellemesi kısayolu geri değiştirirse kısayolu yeniden düzeltir.
+- Discord güncellemesi standart `Discord.lnk` adını geri alsa bile launcher-owned görev çubuğu kısayolu korunur.
 - Log boyutu sınırlıdır; Windows kullanıcı yolu hata metninde maskelenir.
+
+### Görev çubuğu simgesi neden kayboluyordu?
+
+Discord, Squirrel güncelleyicisiyle her sürümde yeni bir `app-*` klasörü oluşturur ve kendi `Discord.lnk` kısayolunu yeniden yazabilir. Windows bu yolu yeni uygulama gibi gördüğü için eski sabitleme kaybolabiliyor. Kurulum artık Discord'un sahip olduğu `Discord.lnk` yerine **`Discord (BetterDiscord Auto Repair).lnk`** adında ayrı bir kısayol oluşturur. Bunu bir kez görev çubuğuna sabitle; güncellemeler bu dosya adına dokunmaz. Eski Discord simgesini yeni simge çalıştıktan sonra kaldırabilirsin.
 
 ## Neleri yapmaz?
 
@@ -66,7 +70,8 @@ Aktif yeni sürüm en fazla 60 saniye gözlenir
 |---|---|
 | `%LOCALAPPDATA%\Programs\BetterDiscordAutoRepairLauncher` | Başlatıcı EXE |
 | `%LOCALAPPDATA%\BetterDiscordAutoRepairLauncher` | Kanal durumu, dönen loglar ve eski kısayol yedekleri |
-| Mevcut Discord kısayolları | Önce yedeklenir, sonra başlatıcıya yönlendirilir |
+| Başlat menüsü/masaüstü Discord kısayolları | Önce yedeklenir, sonra başlatıcıya yönlendirilir |
+| `Discord (BetterDiscord Auto Repair).lnk` | Discord güncellemelerinden bağımsız, sabit görev çubuğu kısayolu |
 
 `%APPDATA%\BetterDiscord\plugins` ve `themes` klasörlerine dokunulmaz.
 

@@ -11,21 +11,33 @@ namespace BetterDiscordAutoRepair
         public static IList<string> GetStandardPaths(ChannelDefinition channel)
         {
             string programs = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
-            string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-            string taskbar = Path.Combine(appData, "Microsoft", "Internet Explorer", "Quick Launch", "User Pinned", "TaskBar");
             var paths = new List<string>
             {
                 Path.Combine(programs, channel.ShortcutName + ".lnk"),
                 Path.Combine(programs, "Discord Inc", channel.ShortcutName + ".lnk"),
-                Path.Combine(taskbar, channel.ShortcutName + ".lnk")
+                GetTaskbarShortcutPath(channel)
             };
 
-            string[] roots = { programs, Path.Combine(programs, "Discord Inc"), taskbar, desktop };
+            // Discord/Squirrel owns the standard taskbar name and may replace it after an update.
+            // Keep repairing existing Start Menu/Desktop entries, but use our own stable taskbar name.
+            string[] roots = { programs, Path.Combine(programs, "Discord Inc"), desktop };
             foreach (string root in roots)
                 foreach (string existing in FindExistingChannelShortcuts(root, channel.ShortcutName))
                     AddUniquePath(paths, existing);
             return paths;
+        }
+
+        public static string GetTaskbarShortcutFileName(ChannelDefinition channel)
+        {
+            return channel.ShortcutName + " (BetterDiscord Auto Repair).lnk";
+        }
+
+        public static string GetTaskbarShortcutPath(ChannelDefinition channel)
+        {
+            string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string taskbar = Path.Combine(appData, "Microsoft", "Internet Explorer", "Quick Launch", "User Pinned", "TaskBar");
+            return Path.Combine(taskbar, GetTaskbarShortcutFileName(channel));
         }
 
         public static IList<string> FindExistingChannelShortcuts(string directory, string shortcutName)

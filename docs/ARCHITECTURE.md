@@ -20,7 +20,7 @@ The launcher exists for one narrow problem: a Discord update can replace the act
 9. Otherwise back up the ASAR and run the official `bdcli --silent install --channel <channel>` once.
 10. Verify the postcondition on disk. A nonzero CLI exit can still be accepted if injection is healthy, because the CLI may install successfully but fail only while restarting Discord.
 11. On failure, restore the prior ASAR, increment the version-specific counter, and show an error.
-12. Re-assert the backed-up Discord shortcuts after the updater has completed.
+12. Re-assert Start Menu/Desktop shortcuts and maintain a separate launcher-owned taskbar shortcut after the updater has completed.
 
 ## Loop and failure controls
 
@@ -37,6 +37,7 @@ The launcher exists for one narrow problem: a Discord update can replace the act
 - The launcher never loads a plugin or theme.
 - Install/uninstall scripts change only the current user's launcher folders and known shortcut paths.
 - Existing shortcuts are copied byte-for-byte before first replacement and restored on uninstall.
+- The updater-owned taskbar name (`Discord.lnk`) is never the primary managed pin; the launcher uses a stable `Discord (BetterDiscord Auto Repair).lnk` name instead.
 
 ## Why not intercept `Update.exe`?
 

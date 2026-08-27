@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-08-27
+
+- Stop treating Discord's updater-owned taskbar `Discord.lnk` as the primary shortcut.
+- Create a stable launcher-owned `Discord (BetterDiscord Auto Repair).lnk` taskbar shortcut that survives Squirrel version updates.
+- Keep existing Start Menu/Desktop repair and uninstall backup behavior, while documenting the one-time taskbar pin step.
+
 ## 1.0.1 — 2026-08-26
 
 - Discover and repair numbered Windows shortcut duplicates such as `Discord (2).lnk` without crossing Stable/PTB/Canary channels.

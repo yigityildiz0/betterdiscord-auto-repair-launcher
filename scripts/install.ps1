@@ -26,10 +26,12 @@ function Get-ShortcutPaths {
     $programs = [Environment]::GetFolderPath('Programs')
     $desktop = [Environment]::GetFolderPath('Desktop')
     $taskbar = Join-Path $env:APPDATA 'Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar'
+    $managedTaskbarName = $Info.Name + ' (BetterDiscord Auto Repair).lnk'
     $paths = @(
         (Join-Path $programs ($Info.Name + '.lnk')),
         (Join-Path $programs ('Discord Inc\' + $Info.Name + '.lnk')),
-        (Join-Path $taskbar ($Info.Name + '.lnk'))
+        (Join-Path $taskbar ($Info.Name + '.lnk')),
+        (Join-Path $taskbar $managedTaskbarName)
     )
 
     $escapedName = [Regex]::Escape($Info.Name)
@@ -135,5 +137,7 @@ catch {
 
 Write-Host ''
 Write-Host "Installed for $($info.Name)."
-Write-Host 'Use your normal Discord shortcut from now on.'
+Write-Host "A stable taskbar shortcut was created: $($info.Name) (BetterDiscord Auto Repair).lnk"
+Write-Host 'Pin that shortcut once and use it; Discord updates do not own this filename.'
+Write-Host 'If an old Discord taskbar icon remains, unpin the old icon after confirming the new one works.'
 Write-Host 'No scheduled task, startup item, or background service was created.'

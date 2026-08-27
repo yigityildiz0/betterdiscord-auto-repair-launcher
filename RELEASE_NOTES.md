@@ -1,15 +1,16 @@
-# BetterDiscord Auto Repair Launcher v1.0.1
+# BetterDiscord Auto Repair Launcher v1.0.2
 
-Maintenance release of the short-lived Windows launcher that repairs BetterDiscord after Discord updates.
+Maintenance release of the short-lived Windows launcher that repairs BetterDiscord after Discord updates and keeps its taskbar entry stable.
 
 ## Fixed
 
-- Numbered Windows shortcut duplicates such as `Discord (2).lnk` are now detected and routed through the launcher.
-- Existing v1.0.0 installations safely extend their shortcut backup manifest during upgrade, preserving uninstall restoration.
+- Discord's updater-owned taskbar `Discord.lnk` is no longer the primary managed taskbar path.
+- A launcher-owned `Discord (BetterDiscord Auto Repair).lnk` is created so the taskbar pin survives versioned Discord updates.
+- Existing Start Menu/Desktop shortcut discovery and backup-manifest upgrade behavior remain intact.
 
 ## Download
 
-Download `BetterDiscord-Auto-Repair-Launcher-v1.0.1.zip`, extract it, then double-click `Install.cmd`.
+Download `BetterDiscord-Auto-Repair-Launcher-v1.0.2.zip`, extract it, then double-click `Install.cmd`. Pin the new `Discord (BetterDiscord Auto Repair)` shortcut once.
 
 ## Highlights
 

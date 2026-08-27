@@ -4,7 +4,7 @@ BETTERDISCORD AUTO REPAIR LAUNCHER - QUICK START
 NORMAL DISCORD
 1. Extract this ZIP completely.
 2. Double-click Install.cmd.
-3. Use your normal Discord shortcut.
+3. Pin the new "Discord (BetterDiscord Auto Repair)" shortcut to the taskbar once, then use that shortcut.
 
 DISCORD PTB / CANARY
 - PTB: double-click Install-PTB.cmd
@@ -21,3 +21,5 @@ IMPORTANT
   to BetterDiscord's own FAQ.
 - Download only from:
   https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases
+- Discord's own `Discord.lnk` may change after an update. Use the launcher-owned
+  taskbar shortcut above so the pin survives version changes.
