@@ -116,3 +116,11 @@ The project has no NuGet/runtime dependency. Tests use temporary directories and
 Read [SECURITY.md](SECURITY.md) and [PRIVACY.md](PRIVACY.md). The launcher has no telemetry. Network access occurs only inside the separately installed official BetterDiscord CLI when a repair downloads BetterDiscord.
 
 License: [MIT](LICENSE).
+
+<!-- RELATED-AI-DOWNLOADS -->
+## General AI workflow downloads / Genel AI skill paketleri
+
+[![ChatGPT general workflows](https://img.shields.io/badge/ChatGPT-General_AI_skills-10a37f?style=for-the-badge)](https://github.com/yigityildiz0/universal-ai-skill-library/raw/refs/heads/main/downloads/General-ChatGPT.zip) [![Claude general workflows](https://img.shields.io/badge/Claude-General_AI_skills-d97757?style=for-the-badge)](https://github.com/yigityildiz0/universal-ai-skill-library/raw/refs/heads/main/downloads/General-Claude.zip)
+
+These buttons download the related 12-skill Universal collection for research, writing, documents and everyday tasks. They do not install the website or Windows launcher. / Bu düğmeler ilgili 12 genel AI skill’ini indirir; site veya Windows uygulamasının kurulum dosyası değildir.
+<!-- END-RELATED-AI-DOWNLOADS -->
