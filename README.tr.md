@@ -1,3 +1,9 @@
+<!-- PROJECT-SCOPE -->
+## Projenin kapsamı
+
+Windows yardımcı uygulamasıdır. Aşağıdaki mevcut sürüm ve kurulum talimatlarını kullanın. AI skill paketleri [Universal koleksiyonunda](https://github.com/yigityildiz0/universal-ai-skill-library). Bu belge güncellemesi yeni uygulama sürümü veya uyumluluk testi değildir.
+<!-- END-PROJECT-SCOPE -->
+
 # BetterDiscord Otomatik Onarım Başlatıcısı
 
 ![BetterDiscord Auto Repair Launcher kapak görseli](assets/social-preview.svg)

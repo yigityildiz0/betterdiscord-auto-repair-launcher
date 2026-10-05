@@ -1,3 +1,9 @@
+<!-- PROJECT-SCOPE -->
+## Project scope
+
+A Windows utility, not an AI skill. Use the existing release download and installation instructions below. For AI-agent packages, see [the maintained skill collections](https://github.com/yigityildiz0/universal-ai-skill-library). No new launcher binary or compatibility claim is made by this documentation update.
+<!-- END-PROJECT-SCOPE -->
+
 # BetterDiscord Auto Repair Launcher
 
 ![BetterDiscord Auto Repair Launcher social preview](assets/social-preview.svg)
