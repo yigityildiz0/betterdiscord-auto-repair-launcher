@@ -1,103 +1,74 @@
-<!-- PROJECT-SCOPE -->
-## Projenin kapsamı
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="1280" alt="BetterDiscord Auto Repair — clear questions, repeatable workflows, reviewable results">
+</picture>
 
-Windows yardımcı uygulamasıdır. Aşağıdaki mevcut sürüm ve kurulum talimatlarını kullanın. AI skill paketleri [Universal koleksiyonunda](https://github.com/yigityildiz0/universal-ai-skill-library). Bu belge güncellemesi yeni uygulama sürümü veya uyumluluk testi değildir.
-<!-- END-PROJECT-SCOPE -->
+# BetterDiscord Auto Repair Launcher
 
-# BetterDiscord Otomatik Onarım Başlatıcısı
+[English](README.md) · [Türkçe](README.tr.md) · [Son sürüm](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) · [Değişiklikler](CHANGELOG.md)
 
-![BetterDiscord Auto Repair Launcher kapak görseli](assets/social-preview.svg)
+**Etkin Discord kurulumunu kontrol edip gerektiğinde sınırlandırılmış BetterDiscord onarımı yapan Windows başlatıcısı.** AI skill değildir; Discord veya BetterDiscord’un resmî ürünü değildir.
 
-[English](README.md) · [Son ZIP'i indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.3.zip) · [Sorun giderme](TROUBLESHOOTING.md)
+## İndir ve başla
 
-Discord güncellendikten sonra BetterDiscord enjeksiyonunu kontrol eden; bozulmuşsa resmî BetterDiscord CLI ile bir kez onaran küçük, açık kaynaklı Windows başlatıcısıdır.
+1. [Son sürümü](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) aç. Windows ZIPini ve checksum dosyasını **aynı sürümden** indir.
+2. ZIPi aç; **Install or Update** dosyasını çalıştır. Kullandığın Stable, PTB veya Canary kanalını seç.
+3. Kısayol ve başlangıç seçeneklerini gözden geçir. Bu işlem Windows hesabına kurulumdur; tarayıcı eklentisi değildir.
+4. Yönetilen kısayolu kullan. Sorun varsa art arda onarım denemeden önce tanı çıktısını incele.
 
-Görev Zamanlayıcı yok. Başlangıç girdisi yok. Sürekli arka plan kontrolü yok. VBS/WScript hatası veya siyah pencere yok. Discord'un gerçek `Update.exe` dosyasına dokunmaz.
+Son sürüm bağlantısı sürüm değişince bozulmaz. Eski dosya adını yeni sürüm etiketiyle birleştirme. Üçüncü taraf istemci değişikliği Discord koşulları veya gelecekteki güncellemelerle çatışabilir; kurmadan önce bu sınırı değerlendir.
 
-> Önemli: BetterDiscord üçüncü taraf istemci değişikliğidir. [BetterDiscord'un kendi SSS sayfası](https://docs.betterdiscord.app/users/getting-started/faq) bunun [Discord Hizmet Şartları'na](https://discord.com/terms) aykırı olduğunu söylüyor. Bu proje Discord veya BetterDiscord ile bağlantılı değildir. Kurmadan önce bu riski kabul edip etmediğine karar ver.
+## Çalışma mantığı
 
-## Kurulum — üç adım
+~~~mermaid
+flowchart LR
+ A[Kanalı incele] --> B{Oturum açık mı?}
+ B -->|Evet| C[Kesinti yapma]
+ B -->|Hayır| D[Etkin çekirdeği incele]
+ D --> E{Onarım gerekiyor mu?}
+ E -->|Hayır| F[Başlat]
+ E -->|Evet| G[Korumalı onarım]
+ G --> H[Yeniden kontrol et ve başlat]
+~~~
 
-1. [Son sürüm ZIP dosyasını indir](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest/download/BetterDiscord-Auto-Repair-Launcher-v1.0.3.zip).
-2. ZIP'e sağ tıkla, **Tümünü Ayıkla** de ve çıkan klasörü aç.
-3. Normal Discord için **`Install.cmd`** dosyasına çift tıkla. Kurulum sonunda oluşturulan **`Discord (BetterDiscord Auto Repair)`** kısayolunu görev çubuğuna sabitle ve bundan sonra onu kullan.
-
-Discord PTB kullanıyorsan `Install-PTB.cmd`, Canary kullanıyorsan `Install-Canary.cmd` dosyasını çalıştır.
-
-Yönetici yetkisi istemez; yalnız açık olan Windows hesabına kurulur. Resmî BetterDiscord CLI yoksa Windows Paket Yöneticisi üzerinden resmî `betterdiscord.cli` paketini kurar.
-
-### Windows “Bilinmeyen yayıncı” uyarısı gösterirse
-
-EXE bu açık kaynak koddan üretilmiştir fakat ücretli kod imzası yoktur. Bu yüzden SmartScreen uyarı gösterebilir. Çalıştırmadan önce sürüm sayfasındaki `SHA256SUMS.txt` ile ZIP özetini karşılaştır. Başka sitelerden indirme.
-
-## Sistem nasıl çalışıyor?
-
-```text
-Discord kısayoluna tıklarsın
-          │
-          ▼
-Discord'un orijinal Update.exe dosyası çalışır
-          │
-          ▼
-Aktif yeni sürüm en fazla 60 saniye gözlenir
-          │
-          ├─ BetterDiscord sağlıklı ──► hiçbir şey yapmaz
-          │
-          └─ enjeksiyon eksik ───────► resmî bdcli ile tek onarım
-                                           │
-                                           ▼
-                                  yeni çekirdeği tekrar doğrular
-```
-
-- Stable, PTB ve Canary ayrı ayrı desteklenir.
-- Çalışan Discord EXE yolu önceliklidir; gerekirse `app-*` sürümleri sayı olarak karşılaştırılır.
-- `discord_desktop_core-1`, `-2` ve ilerideki numaralar dinamik bulunur.
-- `index.js`, `core.asar` ve BetterDiscord ASAR birlikte doğrulanır.
-- Onarım öncesi çalışan ASAR yedeklenir; indirme bozulursa geri konur.
-- Bir açılışta en fazla bir onarım yapar; aynı sürümde üç hatadan sonra altı saat bekler.
-- Önceden açık Discord oturumunu izinsiz kapatmaz.
-- Discord güncellemesi standart `Discord.lnk` adını geri alsa bile launcher-owned görev çubuğu kısayolu korunur.
-- Log boyutu sınırlıdır; Windows kullanıcı yolu hata metninde maskelenir.
-
-### Görev çubuğu simgesi neden kayboluyordu?
-
-Discord, Squirrel güncelleyicisiyle her sürümde yeni bir `app-*` klasörü oluşturur ve kendi `Discord.lnk` kısayolunu yeniden yazabilir. Windows bu yolu yeni uygulama gibi gördüğü için eski sabitleme kaybolabiliyor. Kurulum artık Discord'un sahip olduğu `Discord.lnk` yerine **`Discord (BetterDiscord Auto Repair).lnk`** adında ayrı bir kısayol oluşturur. Bunu bir kez görev çubuğuna sabitle; güncellemeler bu dosya adına dokunmaz. Eski Discord simgesini yeni simge çalıştıktan sonra kaldırabilirsin.
-
-## Neleri yapmaz?
-
-- Eklenti veya tema indirmez, silmez, açmaz, kapatmaz ya da güvenli ilan etmez.
-- Discord güncellemesini engellemez ve `Update.exe` adını değiştirmez.
-- Arka planda sürekli çalışmaz. Onarım, ayarlanan Discord kısayolu kullanıldığında yapılır.
-- BetterDiscord kullanımını Discord tarafından desteklenen veya risksiz hâle getirmez.
-
-## Bilgisayarda değişen yerler
-
-| Yer | Amaç |
+| Davranış | Amacı |
 |---|---|
-| `%LOCALAPPDATA%\Programs\BetterDiscordAutoRepairLauncher` | Başlatıcı EXE |
-| `%LOCALAPPDATA%\BetterDiscordAutoRepairLauncher` | Kanal durumu, dönen loglar ve eski kısayol yedekleri |
-| Başlat menüsü/masaüstü Discord kısayolları | Önce yedeklenir, sonra başlatıcıya yönlendirilir |
-| `Discord (BetterDiscord Auto Repair).lnk` | Discord güncellemelerinden bağımsız, sabit görev çubuğu kısayolu |
+| Etkin işlem ve sayısal sürüm keşfi | Güncelleme sonrasında eski klasörü seçmemek. |
+| Enjeksiyon sağlığı kontrolü | Bir sözcük eşleşmesini çalışan enjeksiyon sanmamak. |
+| Deneme/bekleme durumu | Otomatik onarım döngüsünü önlemek. |
+| Açık oturum sınırı | Yeni başlatma isteğiyle çalışan istemciyi kesmemek. |
+| ASAR yedek/geri alma yolu | Dosya değiştirme başarısızsa geri dönüşü korumak. |
+| Tanı yollarının temizlenmesi | Özel kullanıcı yollarını yayımlamadan gerekli kanıtı paylaşmak. |
 
-`%APPDATA%\BetterDiscord\plugins` ve `themes` klasörlerine dokunulmaz.
+## Tanı ve geri dönüş
 
-## Kaldırma
+[Destek](SUPPORT.md), [güvenlik](SECURITY.md) ve [değişiklik](CHANGELOG.md) belgelerini kullan. Tanı komutu seçilen kanalın inceleme durumunu verir:
 
-İndirdiğin ve ayıkladığın klasörde **`Uninstall.cmd`** dosyasına çift tıkla. Eski kısayollar aynen geri gelir. BetterDiscord, eklentiler ve temalar silinmez.
+~~~powershell
+BetterDiscordAutoRepairLauncher.exe --channel stable --diagnose
+~~~
 
-## Hata kodları
+Desteklenen kaldırma yolunu kullan; ilgisiz Discord dosyalarını veya başka uygulamaları elle silme. Issue’ya token, tam özel log veya temizlenmemiş kullanıcı yolu koyma.
 
-- `BDCLI_NOT_FOUND`: `winget install betterdiscord.cli` çalıştır, sonra Discord'u tekrar aç.
-- `REPAIR_DEFERRED`: Discord'u sistem tepsisinden tamamen kapat, sonra kısayolu bir kez kullan.
-- `RETRY_GUARD`: hata döngüsü durduruldu; altı saat bekle veya logu incele.
-- Log: `%LOCALAPPDATA%\BetterDiscordAutoRepairLauncher\stable\launcher.log`
+<details>
+<summary><strong>Kaynaktan derleme ve test</strong></summary>
 
-Ayrıntılı çözümler: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+~~~powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/Package.Tests.ps1
+~~~
 
-## Neden bu yaklaşım?
+[Derleyici](scripts/build.ps1) başlatıcıyı ve izole çekirdek testlerini derler. [Paket testleri](tests/Package.Tests.ps1) kurulum/paket kurallarını inceler; gerçek Discord uyumluluğunu tek başına kanıtlamaz. Gerçek istemciyi onarmak zararsız birim testi değildir.
 
-Discord güncellemesi aktif `discord_desktop_core/index.js` dosyasını yenileyebilir. İncelenen topluluk araçlarının bir kısmı güncellemeden önce yama yapıyor, `Update.exe`yi değiştiriyor, sonsuza kadar bekliyor, eski klasör numaralarını sabit kabul ediyor veya doğrulanmamış biçimde kendini güncelliyor. Bu proje güncellemeden sonra, süre sınırına bağlı kontrol yapar ve gerçek enjeksiyonu resmî CLI'ye bırakır.
+C# testleri geçici örnekler kullanır. Geçici klasör izin hatası test/ortam sınırıdır; Discord kurulumunun bozuk olduğunu göstermez. Tekrarlanabilir Windows kontrolleri [CI iş akışında](.github/workflows/ci.yml) bulunur.
 
-Araştırma: [docs/RESEARCH.md](docs/RESEARCH.md) · Mimari: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Güvenlik: [SECURITY.md](SECURITY.md) · Gizlilik: [PRIVACY.md](PRIVACY.md)
+</details>
 
-Lisans: [MIT](LICENSE).
+## Kapsam ve bakım
+
+- Kaynak: [başlatıcı](src) ve [testler](tests).
+- Lisans: [MIT](LICENSE).
+- AI hesabı, model veya ücretli API içermez.
+- Paketleme başarısı, birim testleri ve gerçek istemci uyumluluğu farklı iddialardır; ilgili sürüm notunu kontrol et.
+
+[Yigit Yildiz proje dizininin](https://github.com/yigityildiz0) parçası. AI iş akışları için [ayrı skill kütüphanesini](https://github.com/yigityildiz0/universal-ai-skill-library) kullan.
