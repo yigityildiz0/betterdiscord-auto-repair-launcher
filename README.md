@@ -1,22 +1,36 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="1280" alt="BetterDiscord Auto Repair — clear questions, repeatable workflows, reviewable results">
+  <img src="assets/hero-light.svg" width="1280" alt="BetterDiscord Auto Repair Launcher: inspect the active Discord client, repair when needed, launch and verify">
 </picture>
 
 # BetterDiscord Auto Repair Launcher
 
 [English](README.md) · [Türkçe](README.tr.md) · [Latest release](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) · [Change log](CHANGELOG.md)
 
-**A Windows launch helper that checks the active Discord installation and performs a bounded BetterDiscord repair when needed.** This is a desktop utility, not an AI skill or an official Discord/BetterDiscord product.
+**A Windows launcher that checks your active Discord installation after an update and, if BetterDiscord is gone, repairs it once through the official BetterDiscord CLI.** It runs only when you open Discord, installs no service or scheduled task, and does not touch plugins or themes. Not an official Discord or BetterDiscord product.
 
-## Download and start
+**Quick start:** download the ZIP from the [latest release](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest), extract it, double-click `Install.cmd`, then pin the new **Discord (BetterDiscord Auto Repair)** shortcut once.
 
-1. Open the [latest release](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest). Download the Windows ZIP and the checksum file from the **same release**.
-2. Extract the ZIP and run **Install or Update**. The installer lets you choose Stable, PTB or Canary. Choose only the channel you use.
-3. Review the shortcut/startup choices. This is installation on your Windows account, not a browser extension.
-4. Use the managed shortcut. If something looks wrong, collect diagnostics before attempting repeated repairs.
+## Requirements
 
-The latest-release link remains valid when the version changes; do not combine an older versioned asset name with a newer tag. This project is distributed as-is. Third-party client modification can conflict with Discord’s terms or future updates; understand those tradeoffs before installation.
+- Windows 10 or 11 with Discord already installed for your user account (Stable, PTB or Canary).
+- The official BetterDiscord CLI. The installer adds it through `winget` if it is missing.
+- No administrator rights.
+
+## Install
+
+1. Open the [latest release](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) and download the ZIP and `SHA256SUMS.txt` from the **same release**. Compare the ZIP's SHA-256 with the checksum file.
+2. Extract the ZIP completely and run the file for your channel:
+   - Stable: `Install.cmd`
+   - PTB: `Install-PTB.cmd`
+   - Canary: `Install-Canary.cmd`
+3. Pin the new `Discord (BetterDiscord Auto Repair)` shortcut to the taskbar once and use it from now on. Discord's own `Discord.lnk` can be recreated by every update, so do not pin that one.
+
+The executable is open source but not code-signed, so Windows SmartScreen may warn you. Read [SECURITY.md](SECURITY.md) before running it. Modifying the Discord client can conflict with Discord's terms or break with a future update; understand that trade-off first.
+
+## Uninstall
+
+Double-click `Uninstall.cmd` in the extracted folder. Your original shortcuts are restored and the launcher's local state is removed. BetterDiscord, plugins and themes stay untouched.
 
 ## How the launch decision works
 
@@ -40,15 +54,16 @@ flowchart LR
 | ASAR backup/restore path | Preserve a recovery path when replacement fails. |
 | Diagnostic path redaction | Share relevant evidence without publishing personal home paths. |
 
-## Diagnostics and recovery
+## Troubleshooting
 
-Start with [the support guide](SUPPORT.md), [security policy](SECURITY.md) and [change log](CHANGELOG.md). The launcher’s diagnostics command reports the selected channel and inspection state:
+Start with the [troubleshooting guide](TROUBLESHOOTING.md) (error codes such as `BDCLI_NOT_FOUND`, `REPAIR_DEFERRED` and `RETRY_GUARD`), then [SUPPORT.md](SUPPORT.md). To collect a diagnostic report for a channel (`stable`, `ptb` or `canary`), run this in PowerShell:
 
 ~~~powershell
-BetterDiscordAutoRepairLauncher.exe --channel stable --diagnose
+& "$env:LOCALAPPDATA\Programs\BetterDiscordAutoRepairLauncher\BetterDiscordAutoRepairLauncher.exe" --channel stable --diagnose "$env:TEMP\bdarl-diagnostics.txt"
+Get-Content "$env:TEMP\bdarl-diagnostics.txt"
 ~~~
 
-Use the supported uninstall path rather than manually deleting unrelated Discord files or other applications. Do not paste tokens, complete private logs or unredacted user paths into an issue.
+The report contains booleans and versions only, no plugin lists or personal paths. Do not paste tokens, full private logs or unredacted user paths into an issue.
 
 <details>
 <summary><strong>Build and test from source</strong></summary>
@@ -64,11 +79,11 @@ The C# tests use temporary fixtures. A permission failure creating those fixture
 
 </details>
 
-## Scope and maintenance
+## More
 
+- Design: [architecture](docs/ARCHITECTURE.md) and [research notes](docs/RESEARCH.md). Privacy: [PRIVACY.md](PRIVACY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Source: [launcher implementation](src) and [tests](tests).
+- Passing packaging checks and unit tests is not the same as proven compatibility with every Discord build; see the release notes for each version.
 - License: [MIT](LICENSE).
-- Changes are bounded to this utility; no AI account, model or paid API is involved.
-- Successful packaging, unit tests and real-client compatibility are distinct claims. Check release notes for the applicable version.
 
-Part of [Yigit Yildiz’s project directory](https://github.com/yigityildiz0). For AI workflows, use the [separate skill library](https://github.com/yigityildiz0/universal-ai-skill-library).
+Made by [Yiğit Yıldız](https://github.com/yigityildiz0).
