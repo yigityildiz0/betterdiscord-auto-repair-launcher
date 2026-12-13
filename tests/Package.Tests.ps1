@@ -13,8 +13,12 @@ Get-ChildItem -LiteralPath $repoRoot -Recurse -Filter '*.ps1' -File |
 
 $publicFiles = Get-ChildItem -LiteralPath $repoRoot -Recurse -File |
     Where-Object { $_.FullName -notmatch '\\(bin|dist|\.git)\\' -and $_.FullName -notmatch '\\assets\\\.edge-preview-profile[^\\]*\\' }
-$personalPattern = 'C:\\Users\\Gaming|1923|DiscordBetterLauncher-Yigit'
+# Personal markers come from the machine running the test (profile path, user name) plus optional extras in
+# BDARL_PRIVACY_MARKERS ("a|b"), so the public test never spells out anyone's details.
+$markers = @($env:USERPROFILE, $env:USERNAME) + @(($env:BDARL_PRIVACY_MARKERS -split '\|'))
+$personalPattern = (@($markers | Where-Object { $_ -and $_.Length -ge 4 } | ForEach-Object { [regex]::Escape($_) }) -join '|')
 foreach ($file in $publicFiles) {
+    if (-not $personalPattern) { break }
     if ($file.FullName -eq $PSCommandPath) { continue }
     if ($file.Extension -in @('.exe', '.dll', '.zip')) { continue }
     if (Select-String -LiteralPath $file.FullName -Pattern $personalPattern -Quiet) {
@@ -28,7 +32,7 @@ else {
     $version = (Get-Item -LiteralPath $launcher).VersionInfo
     if ($version.FileVersion -ne '1.0.3.0') { $errors += "Unexpected FileVersion: $($version.FileVersion)" }
     $binaryText = [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($launcher))
-    if ($binaryText -match 'Yigit|Gaming|1923') { $errors += 'Personal marker embedded in binary.' }
+    if ($personalPattern -and $binaryText -match $personalPattern) { $errors += 'Personal marker embedded in binary.' }
 }
 
 $programSource = Get-Content -LiteralPath (Join-Path $repoRoot 'src\Program.cs') -Raw
